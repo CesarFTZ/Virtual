@@ -1,0 +1,259 @@
+:root {
+    --bg-color: #f5f5f7;
+    /* Apple-style light gray */
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --accent-red: #ff3b30;
+    /* More vibrant Apple-style red */
+    --text-primary: #1d1d1f;
+    --text-muted: #86868b;
+    --font-heading: 'Orbitron', 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    position: relative;
+    background: radial-gradient(circle at 100% 0%, rgba(255, 59, 48, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 0% 100%, rgba(255, 59, 48, 0.05) 0%, transparent 40%);
+}
+
+@media (min-width: 768px) {
+    .page-container {
+        padding: 4rem;
+    }
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@media (min-width: 900px) {
+    .hero {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 5rem;
+    }
+}
+
+/* Album Art */
+.album-art-container {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    perspective: 1000px;
+}
+
+.album-art {
+    width: 100%;
+    aspect-ratio: 1/1;
+    display: block;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    transition: transform 0.5s ease;
+}
+
+@media (hover: hover) {
+    .album-art:hover {
+        transform: scale(1.02) rotateY(-5deg);
+    }
+}
+
+/* Content Area */
+.content {
+    flex: 1;
+    max-width: 500px;
+    text-align: center;
+}
+
+@media (min-width: 900px) {
+    .content {
+        text-align: left;
+    }
+}
+
+.album-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+}
+
+.accent {
+    color: var(--accent-red);
+}
+
+.artist-name {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.release-tag {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background: rgba(255, 59, 48, 0.1);
+    color: var(--accent-red);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+}
+
+/* Tracklist */
+.tracklist {
+    margin-bottom: 3rem;
+    text-align: left;
+}
+
+.tracklist h3 {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 0.5rem;
+}
+
+.tracklist ul {
+    list-style: none;
+}
+
+.tracklist li {
+    padding: 0.8rem 0;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.track-num {
+    color: var(--accent-red);
+    font-weight: 700;
+    font-size: 0.75rem;
+    width: 20px;
+}
+
+/* iPhone Glassmorphism Buttons */
+.cta-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.links-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+}
+
+@media (min-width: 480px) {
+    .links-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.1rem;
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-card i {
+    width: 18px;
+    height: 18px;
+    opacity: 0.8;
+}
+
+.link-card:active {
+    transform: scale(0.96);
+    background: rgba(255, 255, 255, 0.4);
+}
+
+@media (hover: hover) {
+    .link-card:hover {
+        background: rgba(255, 255, 255, 0.9);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.link-card.video {
+    grid-column: 1 / -1;
+    background: rgba(255, 59, 48, 0.08);
+}
+
+/* Footer */
+footer {
+    padding: 4rem 1rem 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
